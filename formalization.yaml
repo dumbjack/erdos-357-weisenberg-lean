@@ -1,0 +1,71 @@
+version: v0.4
+project:
+  name: Erdős Problem 357 — Weisenberg's Lower Bound on Distinct Consecutive Sums
+  description: Lean 4 formalization by Gemini Neon of Erdos357.erdos_357.variants.weisenberg
+    from google-deepmind/formal-conjectures, proving Desmond Weisenberg's lower bound
+    f(n) >= (2 + o(1)) * sqrt(n) for the maximal length k of a strictly increasing
+    sequence 1 <= a_1 < ... < a_k <= n whose consecutive interval sums are all distinct.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - 11B13
+  - 11B75
+sources:
+- title: Erdős Problem 357 forum discussion (comment by Desmond Weisenberg)
+  authors:
+  - Desmond Weisenberg
+  location: https://www.erdosproblems.com/forum/thread/357
+  type: other
+  relationship: formalizes
+  note: Establishes f(n) >= (2 + o(1)) * sqrt(n) by taking the top 2 * floor(sqrt(n)) - 1
+    integers in {1, ..., n}, for which consecutive sums of different lengths are separated.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/357.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/357.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement: Erdos357.erdos_357.variants.weisenberg.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/357.lean
+  relationship: adapts
+  note: Adapted Erdos357.HasDistinctSums, Erdos357.f, and Erdos357.erdos_357.variants.weisenberg.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos357.erdos_357.variants.weisenberg from
+    google-deepmind/formal-conjectures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: Erdos357
+  statements:
+  - name: erdos_357.variants.weisenberg
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/357.lean.

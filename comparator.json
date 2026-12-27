@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos357.erdos_357.variants.weisenberg"
+  ],
+  "enable_nanoda": false
+}
